@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Power } from 'lucide-react';
 
 const navigation = [
   { name: 'Home', path: '/' },
@@ -11,18 +11,8 @@ const navigation = [
 ];
 
 export function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 0);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   useEffect(() => {
     setIsMobileMenuOpen(false);
@@ -51,19 +41,18 @@ export function Navbar() {
 
   return (
     <nav
-      className={`fixed z-50 w-full bg-white/95 backdrop-blur-xl transition-all duration-300 ${
-        isScrolled ? 'shadow-md' : ''
-      }`}
+      className="fixed z-50 w-full border-b border-gray-700/50 bg-gray-900/95 shadow-2xl backdrop-blur-xl transition-all duration-300"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 justify-between">
           <div className="flex items-center">
             <Link
               to="/"
-              className="text-xl font-bold text-gray-900 transition-colors hover:text-parascape-green"
+              className="flex items-center space-x-2 text-xl font-bold text-white transition-colors hover:text-parascape-green"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              Parascape
+              <Power className="h-6 w-6 text-parascape-green" />
+              <span>Parascape</span>
             </Link>
           </div>
 
@@ -74,7 +63,7 @@ export function Navbar() {
                 key={item.path}
                 to={item.path}
                 className={`text-base font-medium transition-colors hover:text-parascape-green ${
-                  location.pathname === item.path ? 'text-parascape-green' : 'text-gray-600'
+                  location.pathname === item.path ? 'text-parascape-green' : 'text-gray-300'
                 }`}
               >
                 {item.name}
@@ -86,7 +75,7 @@ export function Navbar() {
           <div className="flex items-center md:hidden">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="-mr-2 p-2 text-gray-600 transition-colors hover:text-parascape-green"
+              className="-mr-2 p-2 text-gray-300 transition-colors hover:text-parascape-green"
               aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
             >
               {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -100,30 +89,22 @@ export function Navbar() {
         {isMobileMenuOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'calc(100vh - 4rem)' }}
+            animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-x-0 top-16 overflow-hidden bg-white/95 backdrop-blur-xl md:hidden"
-            style={{ zIndex: 9999 }}
+            className="md:hidden bg-gray-900/95 backdrop-blur-xl border-b border-gray-700/50"
           >
-            <div className="flex flex-col items-center justify-start space-y-8 p-8">
+            <div className="px-4 py-6 space-y-4">
               {navigation.map(item => (
-                <motion.div
+                <Link
                   key={item.path}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 }}
+                  to={item.path}
+                  className={`block text-base font-medium transition-colors hover:text-parascape-green ${
+                    location.pathname === item.path ? 'text-parascape-green' : 'text-gray-300'
+                  }`}
+                  onClick={() => setIsMobileMenuOpen(false)}
                 >
-                  <Link
-                    to={item.path}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className={`text-2xl font-medium transition-colors hover:text-parascape-green ${
-                      location.pathname === item.path ? 'text-parascape-green' : 'text-gray-600'
-                    }`}
-                  >
-                    {item.name}
-                  </Link>
-                </motion.div>
+                  {item.name}
+                </Link>
               ))}
             </div>
           </motion.div>

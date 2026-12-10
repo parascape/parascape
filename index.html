@@ -1,53 +1,138 @@
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Digital solutions for Humboldt County businesses. Web development, branding, and digital marketing services." />
+
+    <!-- ======================================== -->
+    <!-- CONTENT SECURITY POLICY                 -->
+    <!-- ======================================== -->
+
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="
+        default-src 'self' https:;
+        script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://challenges.cloudflare.com;
+        style-src 'self' 'unsafe-inline';
+        img-src 'self' data: https:;
+        font-src 'self' data:;
+        connect-src 'self' https:;
+        frame-src 'self' https://challenges.cloudflare.com;
+        object-src 'none';
+        base-uri 'self';
+      "
+    />
+
+    <meta
+      name="referrer"
+      content="strict-origin-when-cross-origin"
+    />
+
+    <!-- ======================================== -->
+    <!-- WEBSITE METADATA                        -->
+    <!-- ======================================== -->
+
+    <meta
+      name="description"
+      content="Digital solutions for Humboldt County businesses. Web development, branding, and digital marketing services."
+    />
+
     <meta name="theme-color" content="#10B981" />
-    
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-L1M912NTGB"></script>
+
+    <title>Parascape - Digital Solutions for Humboldt County</title>
+
+    <!-- ======================================== -->
+    <!-- GOOGLE ANALYTICS                        -->
+    <!-- ======================================== -->
+
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-L1M912NTGB"
+    ></script>
+
     <script>
       window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
+
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+
       gtag('js', new Date());
       gtag('config', 'G-L1M912NTGB');
     </script>
-    
-    <!-- Security Headers -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; upgrade-insecure-requests;">
-    <meta http-equiv="Strict-Transport-Security" content="max-age=31536000; includeSubDomains; preload">
-    <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta http-equiv="X-Frame-Options" content="DENY">
-    <meta http-equiv="X-XSS-Protection" content="1; mode=block">
-    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
-    
-    <meta property="og:title" content="Parascape - Digital Solutions" />
-    <meta property="og:image" content="/og-image.png" />
-    <meta property="og:description" content="Digital solutions for Humboldt County businesses. Web development, branding, and digital marketing services." />
+
+    <!-- ======================================== -->
+    <!-- OPEN GRAPH / SOCIAL MEDIA               -->
+    <!-- ======================================== -->
+
+    <meta
+      property="og:title"
+      content="Parascape - Digital Solutions"
+    />
+
+    <meta
+      property="og:image"
+      content="https://parascape.org/og-image.png"
+    />
+
+    <meta
+      property="og:description"
+      content="Digital solutions for Humboldt County businesses. Web development, branding, and digital marketing services."
+    />
+
     <meta property="og:url" content="https://parascape.org/" />
-    
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Parascape" />
+
+    <!-- ======================================== -->
+    <!-- WEBSITE ICONS                           -->
+    <!-- ======================================== -->
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/manifest.json" />
-    
-    <title>Parascape - Digital Solutions for Humboldt County</title>
-    
-    <!-- SEO -->
+
+    <link
+      rel="apple-touch-icon"
+      href="/apple-touch-icon.png"
+    />
+
+    <!-- ======================================== -->
+    <!-- SEO                                     -->
+    <!-- ======================================== -->
+
     <link rel="canonical" href="https://parascape.org/" />
-    
-    <!-- Single Page Apps for GitHub Pages -->
+
+    <!-- ======================================== -->
+    <!-- GITHUB PAGES SPA ROUTING                -->
+    <!-- ======================================== -->
+
     <script type="text/javascript">
-      // Handle GitHub Pages SPA routing
-      (function() {
+      (function () {
         const l = window.location;
-        if (l.protocol !== 'https:' && l.hostname !== 'localhost') {
-          l.replace('https://' + l.hostname + l.pathname + l.search + l.hash);
+
+        if (
+          l.protocol !== 'https:' &&
+          l.hostname !== 'localhost' &&
+          l.hostname !== '127.0.0.1'
+        ) {
+          l.replace(
+            'https://' +
+            l.hostname +
+            l.pathname +
+            l.search +
+            l.hash
+          );
         }
-        if (l.pathname !== '/' && l.pathname !== '/index.html') {
+
+        if (
+          l.pathname !== '/' &&
+          l.pathname !== '/index.html'
+        ) {
           const redirect = sessionStorage.redirect;
+
           delete sessionStorage.redirect;
+
           if (redirect && redirect !== l.href) {
             history.replaceState(null, null, redirect);
           }
@@ -55,14 +140,16 @@
       })();
     </script>
   </head>
+
   <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript>
-      <iframe src="https://www.googletagmanager.com/ns.html?id=G-L1M912NTGB" height="0" width="0" style="display:none;visibility:hidden"></iframe>
-    </noscript>
-    <!-- End Google Tag Manager (noscript) -->
-    
+
+    <!-- ======================================== -->
+    <!-- REACT APPLICATION                       -->
+    <!-- ======================================== -->
+
     <div id="root"></div>
+
     <script type="module" src="/src/main.tsx"></script>
+
   </body>
 </html>

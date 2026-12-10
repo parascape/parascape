@@ -24,10 +24,10 @@ export function DigitalAuditCTA() {
   return (
     <div className="rounded-2xl bg-gradient-to-br from-parascape-green/10 to-parascape-green/5 p-8 md:p-12">
       <div className="mx-auto max-w-3xl space-y-6 text-center">
-        <h2 className="text-2xl font-bold text-gray-900 md:text-3xl">
+        <h2 className="text-2xl font-bold text-white md:text-3xl">
           Get Your Free Digital Presence Audit
         </h2>
-        <p className="text-lg text-gray-700">
+        <p className="text-lg text-gray-300">
           Discover how your business appears online and get actionable insights to improve your
           digital presence.
         </p>

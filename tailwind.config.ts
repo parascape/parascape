@@ -1,15 +1,14 @@
-<<<<<<< HEAD
+
 import type { Config } from "tailwindcss";
 
 export default {
   darkMode: ["class"],
+
   content: [
-    "./pages/**/*.{ts,tsx}",
-    "./components/**/*.{ts,tsx}",
-    "./app/**/*.{ts,tsx}",
-    "./src/**/*.{ts,tsx}",
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
   ],
-  prefix: "",
+
   theme: {
     container: {
       center: true,
@@ -18,6 +17,7 @@ export default {
         "2xl": "1400px",
       },
     },
+
     extend: {
       colors: {
         border: "hsl(var(--border))",
@@ -25,40 +25,51 @@ export default {
         ring: "hsl(var(--ring))",
         background: "hsl(var(--background))",
         foreground: "hsl(var(--foreground))",
+
         parascape: {
-          green: "#2D5A27",
-          amber: "#FFA500",
-          brown: "#8B4513",
+          green: "#10B981",
+          "green-bright": "#3ECF8E",
+          "green-dark": "#2D5A27",
+          "green-light": "#4ADE80",
+          "green-glow": "#3ECF8E20",
         },
+
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
         },
+
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
           foreground: "hsl(var(--secondary-foreground))",
         },
+
         destructive: {
           DEFAULT: "hsl(var(--destructive))",
           foreground: "hsl(var(--destructive-foreground))",
         },
+
         muted: {
           DEFAULT: "hsl(var(--muted))",
           foreground: "hsl(var(--muted-foreground))",
         },
+
         accent: {
           DEFAULT: "hsl(var(--accent))",
           foreground: "hsl(var(--accent-foreground))",
         },
+
         popover: {
           DEFAULT: "hsl(var(--popover))",
           foreground: "hsl(var(--popover-foreground))",
         },
+
         card: {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
       },
+
       keyframes: {
         "fade-up": {
           "0%": {
@@ -70,38 +81,49 @@ export default {
             transform: "translateY(0)",
           },
         },
+
+        "caret-blink": {
+          "0%, 100%": {
+            opacity: "0",
+          },
+          "50%": {
+            opacity: "1",
+          },
+        },
+
+        "boot-up": {
+          "0%": {
+            opacity: "0",
+            transform: "scale(0.8) translateY(20px)",
+          },
+          "50%": {
+            opacity: "0.7",
+            transform: "scale(1.05) translateY(-5px)",
+          },
+          "100%": {
+            opacity: "1",
+            transform: "scale(1) translateY(0)",
+          },
+        },
+
+        "green-pulse": {
+          "0%, 100%": {
+            boxShadow: "0 0 20px rgba(62, 207, 142, 0.3)",
+          },
+          "50%": {
+            boxShadow: "0 0 40px rgba(62, 207, 142, 0.6)",
+          },
+        },
       },
+
       animation: {
         "fade-up": "fade-up 0.5s ease-out",
+        "caret-blink": "caret-blink 1s linear infinite",
+        "boot-up": "boot-up 0.8s ease-out",
+        "green-pulse": "green-pulse 2s ease-in-out infinite",
       },
     },
   },
-  plugins: [require("tailwindcss-animate")],
-} satisfies Config;
-=======
-import type { Config } from 'tailwindcss'
 
-export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
-  theme: {
-    extend: {
-      colors: {
-        'parascape': {
-          green: '#10B981', // You can adjust this color
-          100: '#ECFDF5',
-          200: '#D1FAE5',
-          600: '#059669',
-        }
-      },
-      boxShadow: {
-        'soft': '0 2px 4px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.1)',
-        'medium': '0 4px 6px rgba(0,0,0,0.05), 0 2px 4px rgba(0,0,0,0.1)',
-      }
-    },
-  },
   plugins: [],
-} satisfies Config
->>>>>>> 58f5cb9a1562e0bacf9a89ba4e7f54bce409b662
+} satisfies Config;

@@ -8,10 +8,10 @@ const Index = () => {
   return (
     <ErrorBoundary>
       <Helmet>
-        <title>Parascape - Digital Solutions for Humboldt County Businesses</title>
+        <title>Parascape - Boot Up Your Local Business | Digital Solutions for Humboldt County</title>
         <meta
           name="description"
-          content="Transform your business with Parascape's digital makeover services. Web design, branding, and digital marketing solutions for Humboldt County businesses."
+          content="Turn on Parascape and watch your local business get a complete digital reboot. We're the essential startup catalyst that transforms Humboldt County businesses into digital powerhouses."
         />
       </Helmet>
 

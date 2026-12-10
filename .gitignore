@@ -1,106 +1,59 @@
-# Dependencies
-node_modules
-.pnp
-.pnp.js
-<<<<<<< HEAD
+# ==========================================
+# DEPENDENCIES
+# ==========================================
 
-# Testing
-coverage
-.nyc_output
-=======
-pnpm-lock.yaml
-.pnpm-store
+node_modules/
 
-# Testing
-coverage
->>>>>>> 58f5cb9a1562e0bacf9a89ba4e7f54bce409b662
+# ==========================================
+# ENVIRONMENT VARIABLES
+# ==========================================
 
-# Production
-dist
-build
-<<<<<<< HEAD
-out
-=======
->>>>>>> 58f5cb9a1562e0bacf9a89ba4e7f54bce409b662
-
-# Misc
-.DS_Store
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-<<<<<<< HEAD
-.env*.local
+.env.*
+!.env.example
 
-# Debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
+# ==========================================
+# PRODUCTION BUILD
+# ==========================================
 
-# IDE
-.idea
-.vscode
-*.swp
-*.swo
+dist/
+dist-ssr/
 
-# Cache
-.cache
-.npm
-.eslintcache
-.stylelintcache
-*.tsbuildinfo
+# ==========================================
+# VITE TEMPORARY FILES
+# ==========================================
 
-# Temporary files
+.vite/
+vite.config.ts.timestamp-*.mjs
+vite.config.js.timestamp-*.mjs
+
+# ==========================================
+# LOG FILES
+# ==========================================
+
 *.log
-*.tmp
-*~
-
-# Build artifacts
-stats.html
-bundle-analysis.html
-.rollup.cache/
-
-# Large media files
-*.mp4
-*.mov
-*.wmv
-*.avi
-*.webm
-*.wav
-*.mp3
-*.m4a
-*.flac
-*.ogg
-
-# Image source files
-*.psd
-*.ai
-*.sketch
-*.fig
-
-# Local development
-.vercel
-.netlify
-=======
-
-# Logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-pnpm-debug.log*
 
-# Editor
-.idea
-.vscode
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+# ==========================================
+# OPERATING SYSTEM FILES
+# ==========================================
 
-# Wrangler
+.DS_Store
+Thumbs.db
+
+# ==========================================
+# SUPABASE TEMPORARY FILES
+# ==========================================
+
+supabase/.temp/
+supabase/.branches/
+
+# ==========================================
+# CLOUDFLARE
+# ==========================================
+
 .wrangler/
-.wrangler/tmp/
-.wrangler/state/
->>>>>>> 58f5cb9a1562e0bacf9a89ba4e7f54bce409b662
+.dev.vars
+.dev.vars.*

@@ -92,7 +92,7 @@ const services: Service[] = [
 
 const ServiceCard = ({ service, onClick }: { service: Service; onClick: () => void }) => (
   <motion.div
-    className="cursor-pointer rounded-2xl border-2 border-parascape-green/20 bg-white p-8 transition-all duration-200 hover:border-parascape-green"
+    className="cursor-pointer rounded-2xl border-2 border-parascape-green/20 bg-gray-800/60 p-8 transition-all duration-200 hover:border-parascape-green"
     onClick={onClick}
     whileHover={{ scale: 1.01 }}
     whileTap={{ scale: 0.99 }}
@@ -102,11 +102,11 @@ const ServiceCard = ({ service, onClick }: { service: Service; onClick: () => vo
       <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-parascape-green/10">
         <service.icon className="h-8 w-8 text-parascape-green" />
       </div>
-      <h3 className="mb-3 text-2xl font-semibold">{service.title}</h3>
-      <p className="text-gray-600">{service.description}</p>
+      <h3 className="mb-3 text-2xl font-semibold text-white">{service.title}</h3>
+      <p className="text-gray-300">{service.description}</p>
       <div className="mt-6 space-y-2">
         {service.features.map((feature, index) => (
-          <div key={index} className="flex items-center justify-center text-sm text-gray-600">
+          <div key={index} className="flex items-center justify-center text-sm text-gray-300">
             <ArrowRight className="mr-2 h-4 w-4 text-parascape-green" />
             {feature}
           </div>
@@ -131,14 +131,14 @@ const ServiceDetail = ({
         <service.icon className="h-10 w-10 text-parascape-green" />
       </div>
       <div>
-        <h2 className="text-3xl font-bold text-gray-900">{service.title}</h2>
-        <p className="mt-2 text-xl text-gray-600">{service.description}</p>
+        <h2 className="text-3xl font-bold text-white">{service.title}</h2>
+        <p className="mt-2 text-xl text-gray-300">{service.description}</p>
       </div>
     </div>
 
     <div className="mt-12 grid gap-8 md:grid-cols-2">
-      <div className="space-y-6 rounded-2xl border border-gray-100 bg-white p-8">
-        <h3 className="text-2xl font-semibold text-gray-900">What we offer:</h3>
+      <div className="space-y-6 rounded-2xl border border-gray-700/50 bg-gray-800/60 p-8">
+        <h3 className="text-2xl font-semibold text-white">What we offer:</h3>
         <ul className="space-y-4">
           {service.details.map((detail: string, index: number) => (
             <motion.li
@@ -150,7 +150,7 @@ const ServiceDetail = ({
                 delay: index * 0.08,
                 ease: 'easeOut',
               }}
-              className="flex items-center text-lg text-gray-700"
+              className="flex items-center text-lg text-gray-300"
             >
               <ArrowRight className="mr-3 h-5 w-5 flex-shrink-0 text-parascape-green" />
               {detail}
@@ -159,11 +159,11 @@ const ServiceDetail = ({
         </ul>
       </div>
 
-      <div className="h-fit rounded-2xl border border-gray-100 bg-gray-50 p-8">
-        <h3 className="mb-4 text-2xl font-semibold text-gray-900">
+      <div className="h-fit rounded-2xl border border-gray-700/50 bg-gray-900/80 p-8">
+        <h3 className="mb-4 text-2xl font-semibold text-white">
           Why choose our {service.title}?
         </h3>
-        <p className="mb-6 text-gray-600">
+        <p className="mb-6 text-gray-300">
           We combine local expertise with industry best practices to deliver solutions that work for
           Humboldt County businesses.
         </p>
@@ -247,7 +247,7 @@ export default function Services() {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-white">
+      <div className="flex min-h-screen items-center justify-center bg-transparent">
         <Loader2 className="h-8 w-8 animate-spin text-parascape-green" />
       </div>
     );
@@ -263,18 +263,18 @@ export default function Services() {
         />
       </Helmet>
 
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen bg-transparent">
         <div className="space-y-16 py-16">
           <div className="mx-auto max-w-4xl space-y-6 px-4 text-center">
-            <h1 className="text-5xl font-bold text-gray-900">Transform Your Business</h1>
-            <p className="text-xl text-gray-600">
+            <h1 className="text-5xl font-bold text-white">Transform Your Business</h1>
+            <p className="text-xl text-gray-300">
               Our threefold approach combines business automation, digital media creation, and
               market strategy to help your business thrive in the digital landscape.
             </p>
           </div>
 
           <Suspense fallback={<Loading variant="skeleton" />}>
-            <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 md:grid-cols-2 lg:grid-cols-3 lg:px-8">
+            <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
               {services.map(service => (
                 <ServiceCard
                   key={service.title}
@@ -288,50 +288,50 @@ export default function Services() {
           {/* Additional Services Overview */}
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-12 text-center">
-              <h2 className="text-3xl font-bold text-gray-900">Our Services</h2>
-              <p className="mt-4 text-xl text-gray-600">
+              <h2 className="text-3xl font-bold text-white">Our Services</h2>
+              <p className="mt-4 text-xl text-gray-300">
                 Comprehensive digital solutions tailored for Humboldt County businesses
               </p>
             </div>
             <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-lg bg-white p-6 shadow-sm transition-all duration-200 hover:shadow-md">
+              <div className="rounded-lg border border-gray-700/50 bg-gray-800/60 p-6 shadow-sm transition-all duration-200 hover:shadow-md">
                 <div className="bg-parascape-100 mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl">
                   <Code className="text-parascape-600 h-6 w-6" />
                 </div>
-                <h3 className="mb-2 text-xl font-semibold text-gray-900">
+                <h3 className="mb-2 text-xl font-semibold text-white">
                   Website Design & Development
                 </h3>
-                <p className="text-gray-600">
+                <p className="text-gray-300">
                   Custom-built websites that capture your brand's essence and drive results.
                 </p>
               </div>
 
-              <div className="rounded-lg bg-white p-6 shadow-sm transition-all duration-200 hover:shadow-md">
+              <div className="rounded-lg border border-gray-700/50 bg-gray-800/60 p-6 shadow-sm transition-all duration-200 hover:shadow-md">
                 <div className="bg-parascape-100 mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl">
                   <Palette className="text-parascape-600 h-6 w-6" />
                 </div>
-                <h3 className="mb-2 text-xl font-semibold text-gray-900">Branding & Identity</h3>
-                <p className="text-gray-600">
+                <h3 className="mb-2 text-xl font-semibold text-white">Branding & Identity</h3>
+                <p className="text-gray-300">
                   Cohesive brand strategies that make your business stand out.
                 </p>
               </div>
 
-              <div className="rounded-lg bg-white p-6 shadow-sm transition-all duration-200 hover:shadow-md">
+              <div className="rounded-lg border border-gray-700/50 bg-gray-800/60 p-6 shadow-sm transition-all duration-200 hover:shadow-md">
                 <div className="bg-parascape-100 mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl">
                   <MessageSquare className="text-parascape-600 h-6 w-6" />
                 </div>
-                <h3 className="mb-2 text-xl font-semibold text-gray-900">Content Creation</h3>
-                <p className="text-gray-600">
+                <h3 className="mb-2 text-xl font-semibold text-white">Content Creation</h3>
+                <p className="text-gray-300">
                   Engaging content that tells your story and connects with your audience.
                 </p>
               </div>
 
-              <div className="rounded-lg bg-white p-6 shadow-sm transition-all duration-200 hover:shadow-md">
+              <div className="rounded-lg border border-gray-700/50 bg-gray-800/60 p-6 shadow-sm transition-all duration-200 hover:shadow-md">
                 <div className="bg-parascape-100 mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl">
                   <LineChart className="text-parascape-600 h-6 w-6" />
                 </div>
-                <h3 className="mb-2 text-xl font-semibold text-gray-900">Digital Marketing</h3>
-                <p className="text-gray-600">
+                <h3 className="mb-2 text-xl font-semibold text-white">Digital Marketing</h3>
+                <p className="text-gray-300">
                   Data-driven strategies to grow your online presence and reach.
                 </p>
               </div>
@@ -351,11 +351,11 @@ export default function Services() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 20 }}
-              className="relative w-full max-w-4xl rounded-2xl bg-white p-6 md:p-8"
+              className="relative w-full max-w-4xl rounded-2xl border border-gray-700/50 bg-gray-900 p-6 md:p-8"
             >
               <button
                 onClick={handleClose}
-                className="absolute right-4 top-4 text-gray-400 hover:text-gray-600"
+                className="absolute right-4 top-4 text-gray-400 hover:text-white"
                 aria-label="Close service details"
               >
                 <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">

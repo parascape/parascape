@@ -32,14 +32,14 @@ const Success = () => {
       </Helmet>
 
       <div className="flex min-h-[60vh] flex-col items-center justify-center py-12 text-center">
-        <div className="mx-auto max-w-md space-y-6 rounded-lg bg-white p-8 shadow-lg">
+        <div className="mx-auto max-w-md space-y-6 rounded-lg border border-gray-700/50 bg-gray-800/60 p-8 shadow-lg">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-100">
             <CheckCircle className="h-10 w-10 text-parascape-green" />
           </div>
           
-          <h1 className="text-2xl font-bold text-gray-900">Thank You!</h1>
+          <h1 className="text-2xl font-bold text-white">Thank You!</h1>
           
-          <p className="text-gray-600">
+          <p className="text-gray-300">
             {isAuditRequest
               ? "We've received your audit request and will analyze your digital presence. Expect your comprehensive audit within 24 hours."
               : "We've received your message and appreciate your interest. Our team will be in touch with you shortly."}

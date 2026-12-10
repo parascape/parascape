@@ -22,14 +22,14 @@ export default function Privacy() {
         }
       >
         <div className="prose mx-auto max-w-3xl px-4 py-16">
-          <h1 className="mb-8 text-4xl font-bold text-gray-900">Privacy Policy</h1>
+          <h1 className="mb-8 text-4xl font-bold text-white">Privacy Policy</h1>
 
           <section className="mb-8">
-            <h2 className="mb-4 text-2xl font-semibold text-gray-900">Information We Collect</h2>
-            <p className="mb-4 text-gray-600">
+            <h2 className="mb-4 text-2xl font-semibold text-white">Information We Collect</h2>
+            <p className="mb-4 text-gray-300">
               We collect information that you provide directly to us, including when you:
             </p>
-            <ul className="list-disc space-y-2 pl-6 text-gray-600">
+            <ul className="list-disc space-y-2 pl-6 text-gray-300">
               <li>Fill out a contact form</li>
               <li>Request a digital audit</li>
               <li>Subscribe to our newsletter</li>
@@ -38,11 +38,11 @@ export default function Privacy() {
           </section>
 
           <section className="mb-8">
-            <h2 className="mb-4 text-2xl font-semibold text-gray-900">
+            <h2 className="mb-4 text-2xl font-semibold text-white">
               How We Use Your Information
             </h2>
-            <p className="mb-4 text-gray-600">We use the information we collect to:</p>
-            <ul className="list-disc space-y-2 pl-6 text-gray-600">
+            <p className="mb-4 text-gray-300">We use the information we collect to:</p>
+            <ul className="list-disc space-y-2 pl-6 text-gray-300">
               <li>Provide and improve our services</li>
               <li>Communicate with you about our services</li>
               <li>Send you marketing communications (with your consent)</li>
@@ -51,8 +51,8 @@ export default function Privacy() {
           </section>
 
           <section className="mb-8">
-            <h2 className="mb-4 text-2xl font-semibold text-gray-900">Data Protection</h2>
-            <p className="text-gray-600">
+            <h2 className="mb-4 text-2xl font-semibold text-white">Data Protection</h2>
+            <p className="text-gray-300">
               We implement appropriate technical and organizational measures to protect your
               personal data against unauthorized or unlawful processing, accidental loss,
               destruction, or damage.
@@ -60,8 +60,8 @@ export default function Privacy() {
           </section>
 
           <section>
-            <h2 className="mb-4 text-2xl font-semibold text-gray-900">Contact Us</h2>
-            <p className="text-gray-600">
+            <h2 className="mb-4 text-2xl font-semibold text-white">Contact Us</h2>
+            <p className="text-gray-300">
               If you have any questions about our privacy practices, please contact us at{' '}
               <a
                 href="mailto:privacy@parascape.org"

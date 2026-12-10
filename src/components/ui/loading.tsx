@@ -24,7 +24,7 @@ export function Loading({
 }: LoadingProps) {
   const containerClasses = cn(
     'flex flex-col items-center justify-center',
-    fullscreen && 'fixed inset-0 bg-white/80 backdrop-blur-sm z-50',
+    fullscreen && 'fixed inset-0 bg-gray-900/80 backdrop-blur-sm z-50',
     className
   );
 
